@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الصفحة غير موجودة - أواب</title>
+<meta name="description" content="الصفحة غير موجودة - أواب.">
+<meta name="theme-color" content="#0b1120">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+<meta name="robots" content="noindex, follow">
+</head>
+<body data-page="404" data-theme="dark" data-color="green" data-size="medium">
+<header class="header"><div class="header-top"><a href="index.html" class="logo">AWAB<span>.</span></a><div class="set-row" style="margin-inline-start:auto"><button class="set-btn" data-lang="ar">العربية</button><button class="set-btn" data-lang="en">English</button><button class="set-btn" data-lang="fr">Français</button></div></div></header>
+<main class="section" style="text-align:center"><h1>404</h1><h2 data-i18n="nTitle">الصفحة غير موجودة</h2><p data-i18n="nDesc">قد يكون الرابط غير صحيح أو أن الصفحة نُقلت.</p><p style="margin-top:20px"><a class="btn primary" href="index.html" data-i18n="nBack">← العودة للرئيسية</a></p></main>
+<script>
+const d={ar:{nTitle:"الصفحة غير موجودة",nDesc:"قد يكون الرابط غير صحيح أو أن الصفحة نُقلت.",nBack:"← العودة للرئيسية"},
+en:{nTitle:"Page Not Found",nDesc:"The link may be wrong or the page has moved.",nBack:"← Back to Home"},
+fr:{nTitle:"Page Introuvable",nDesc:"Le lien est peut-être faux ou la page a été déplacée.",nBack:"← Retour à l'Accueil"}};
+function apply(l){const t=d[l]||d.ar;document.querySelectorAll('[data-i18n]').forEach(e=>{if(t[e.dataset.i18n])e.textContent=t[e.dataset.i18n]});document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));try{localStorage.setItem('awab_lang',l)}catch(e){}}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>apply(b.dataset.lang)));
+apply(localStorage.getItem('awab_lang')||'ar');
+try{
+  var t = localStorage.getItem('awab_theme') || 'dark';
+  var c = localStorage.getItem('awab_color') || 'green';
+  var s = localStorage.getItem('awab_size') || 'medium';
+  document.body.setAttribute('data-theme', t);
+  document.body.setAttribute('data-color', c);
+  document.body.setAttribute('data-size', s);
+  document.documentElement.setAttribute('data-theme', t);
+  document.documentElement.setAttribute('data-color', c);
+  document.documentElement.setAttribute('data-size', s);
+}catch(e){}
+</script>
+</body></html>

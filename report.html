@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>التبليغ عن مشكلة - أواب</title>
+<meta name="description" content="أبلغ عن مشكلة في موقع أواب.">
+<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#0b1120">
+<link rel="icon" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="التبليغ عن مشكلة - أواب">
+<meta property="og:description" content="أبلغ عن مشكلة في موقع أواب.">
+<meta property="og:url" content="https://awab-web.github.io/report.html">
+<meta property="og:image" content="og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="og-image.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+body[data-page="report"]{font-family:'Almarai',sans-serif !important}
+body[data-page="report"] h1, body[data-page="report"] h2, body[data-page="report"] h3, body[data-page="report"] label, body[data-page="report"] .btn{font-family:'Cairo',sans-serif !important;font-weight:800}
+body[data-page="report"] h1{font-weight:900;letter-spacing:.2px}
+</style>
+<script>
+try{
+  var _t = localStorage.getItem('awab_theme') || 'dark';
+  var _c = localStorage.getItem('awab_color') || 'green';
+  var _s = localStorage.getItem('awab_size') || 'medium';
+  document.documentElement.setAttribute('data-theme', _t);
+  document.documentElement.setAttribute('data-color', _c);
+  document.documentElement.setAttribute('data-size', _s);
+}catch(e){}
+</script>
+</head>
+<body data-page="report" data-theme="dark" data-color="green" data-size="medium">
+<header class="header"><div class="header-top"><a href="index.html" class="logo">AWAB<span>.</span></a><div class="set-row" style="margin-inline-start:auto"><button class="set-btn" data-lang="ar">العربية</button><button class="set-btn" data-lang="en">English</button><button class="set-btn" data-lang="fr">Français</button></div></div></header>
+<main class="section" style="max-width:640px">
+<h1 data-i18n="rTitle">التبليغ عن مشكلة</h1>
+<p data-i18n="rDesc">صادفت مشكلة في الموقع؟ اشرحها هنا، وسيتم فتح واتساب برسالة جاهزة.</p>
+<form id="reportForm" novalidate>
+<label data-i18n="rWhere">أين المشكلة؟</label>
+<select id="rWhere"><option data-i18n="rW1">في الصفحة الرئيسية</option><option data-i18n="rW2">في الحاسبة</option><option data-i18n="rW3">في نموذج الطلب</option><option data-i18n="rW4">في اللغة / الترجمة</option><option data-i18n="rW5">في الوضع الليلي / الألوان</option><option data-i18n="rW6">مشكلة أخرى</option></select>
+<label data-i18n="rDetails">اشرح المشكلة *</label>
+<textarea id="rDetails" required data-i18n-placeholder="rPh" placeholder="مثال: لما أغير اللغة، كلمة كذا ما تتغير..."></textarea>
+<label data-i18n="rDevice">نوع جهازك (اختياري)</label>
+<input id="rDevice" type="text" data-i18n-placeholder="rDevPh" placeholder="مثال: جوال أندرويد / آيفون / كمبيوتر">
+<div class="form-buttons"><button type="submit" class="btn primary" data-i18n="rSend">إرسال عبر واتساب</button><button type="button" id="rCopy" class="btn secondary" data-i18n="rCopy">نسخ البلاغ</button></div>
+<p id="rStatus" role="status"></p>
+</form>
+<p><a href="index.html" class="btn secondary" data-i18n="back">← العودة للرئيسية</a></p>
+</main>
+<script>
+const d={ar:{rTitle:"التبليغ عن مشكلة",rDesc:"صادفت مشكلة في الموقع؟ اشرحها هنا، وسيتم فتح واتساب برسالة جاهزة.",rWhere:"أين المشكلة؟",rW1:"في الصفحة الرئيسية",rW2:"في الحاسبة",rW3:"في نموذج الطلب",rW4:"في اللغة / الترجمة",rW5:"في الوضع الليلي / الألوان",rW6:"مشكلة أخرى",rDetails:"اشرح المشكلة *",rPh:"مثال: لما أغير اللغة، كلمة كذا ما تتغير...",rDevice:"نوع جهازك (اختياري)",rDevPh:"مثال: جوال أندرويد / آيفون / كمبيوتر",rSend:"إرسال عبر واتساب",rCopy:"نسخ البلاغ",back:"← العودة للرئيسية",rNeed:"فضلاً اشرح المشكلة.",rCopied:"تم نسخ البلاغ.",rOpened:"تم فتح واتساب."},
+en:{rTitle:"Report a Problem",rDesc:"Found a problem on the site? Describe it here, WhatsApp will open with a ready message.",rWhere:"Where is the problem?",rW1:"On the home page",rW2:"In the calculator",rW3:"In the order form",rW4:"In language / translation",rW5:"In dark mode / colors",rW6:"Other problem",rDetails:"Describe the problem *",rPh:"Example: When I change language, this word does not change...",rDevice:"Your device (optional)",rDevPh:"Example: Android / iPhone / Computer",rSend:"Send via WhatsApp",rCopy:"Copy Report",back:"← Back to Home",rNeed:"Please describe the problem.",rCopied:"Report copied.",rOpened:"WhatsApp opened."},
+fr:{rTitle:"Signaler un Problème",rDesc:"Vous avez trouvé un problème sur le site ? Décrivez-le ici, WhatsApp s'ouvrira avec un message prêt.",rWhere:"Où est le problème ?",rW1:"Sur la page d'accueil",rW2:"Dans la calculatrice",rW3:"Dans le formulaire de commande",rW4:"Dans la langue / traduction",rW5:"Dans le mode nuit / couleurs",rW6:"Autre problème",rDetails:"Décrivez le problème *",rPh:"Exemple : Quand je change de langue, ce mot ne change pas...",rDevice:"Votre appareil (optionnel)",rDevPh:"Exemple : Android / iPhone / Ordinateur",rSend:"Envoyer via WhatsApp",rCopy:"Copier le Signalement",back:"← Retour à l'Accueil",rNeed:"Veuillez décrire le problème.",rCopied:"Signalement copié.",rOpened:"WhatsApp ouvert."}};
+let cur='ar';
+function apply(l){cur=l;const t=d[l]||d.ar;document.querySelectorAll('[data-i18n]').forEach(e=>{if(t[e.dataset.i18n])e.textContent=t[e.dataset.i18n]});document.querySelectorAll('[data-i18n-placeholder]').forEach(e=>{const k=e.dataset.i18nPlaceholder;if(t[k])e.placeholder=t[k]});document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));try{localStorage.setItem('awab_lang',l)}catch(e){}}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>apply(b.dataset.lang)));
+apply(localStorage.getItem('awab_lang')||'ar');
+function build(){return (cur==='ar'?'تبليغ عن مشكلة - Awab Web\n':cur==='fr'?'Signalement de Problème - Awab Web\n':'Problem Report - Awab Web\n') + document.getElementById('rWhere').value + '\n' + document.getElementById('rDetails').value + '\n' + (document.getElementById('rDevice').value||'—');}
+document.getElementById('reportForm').addEventListener('submit',e=>{e.preventDefault();if(!document.getElementById('rDetails').value.trim()){document.getElementById('rStatus').textContent=d[cur].rNeed;return;}window.open('https://wa.me/967783530295?text='+encodeURIComponent(build()),'_blank');document.getElementById('rStatus').textContent=d[cur].rOpened;});
+document.getElementById('rCopy').addEventListener('click',()=>{navigator.clipboard.writeText(build()).then(()=>document.getElementById('rStatus').textContent=d[cur].rCopied);});
+</script>
+<script>
+try{
+  var t = localStorage.getItem('awab_theme') || 'dark';
+  var c = localStorage.getItem('awab_color') || 'green';
+  var s = localStorage.getItem('awab_size') || 'medium';
+  document.body.setAttribute('data-theme', t);
+  document.body.setAttribute('data-color', c);
+  document.body.setAttribute('data-size', s);
+  document.documentElement.setAttribute('data-theme', t);
+  document.documentElement.setAttribute('data-color', c);
+  document.documentElement.setAttribute('data-size', s);
+}catch(e){}
+</script>
+</body>
+</html>

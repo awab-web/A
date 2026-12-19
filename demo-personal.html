@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>موقع شخصي - نموذج تجريبي - أواب</title>
+<meta name="description" content="نموذج تجريبي لموقع شخصي - أواب.">
+<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#0b1120">
+<link rel="icon" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="موقع شخصي - نموذج تجريبي - أواب">
+<meta property="og:description" content="نموذج تجريبي لموقع شخصي - أواب.">
+<meta property="og:url" content="https://awab-web.github.io/demo-personal.html">
+<meta property="og:image" content="og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="og-image.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700;800&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body[data-page="demo-personal"]{font-family:'Cairo',sans-serif !important}
+body[data-page="demo-personal"] h1, body[data-page="demo-personal"] h2, body[data-page="demo-personal"] h3, body[data-page="demo-personal"] .btn, body[data-page="demo-personal"] .logo{font-family:'Noto Kufi Arabic',sans-serif !important;font-weight:800;letter-spacing:.3px}
+body[data-page="demo-personal"] h1{font-weight:800;font-size:38px}
+</style>
+<script>
+try{
+  var _t = localStorage.getItem('awab_theme') || 'dark';
+  var _c = localStorage.getItem('awab_color') || 'green';
+  var _s = localStorage.getItem('awab_size') || 'medium';
+  document.documentElement.setAttribute('data-theme', _t);
+  document.documentElement.setAttribute('data-color', _c);
+  document.documentElement.setAttribute('data-size', _s);
+}catch(e){}
+</script>
+</head>
+<body data-page="demo-personal" data-theme="dark" data-color="green" data-size="medium">
+<header class="header"><div class="header-top"><a href="index.html" class="logo">MY CV<span>.</span></a><div class="set-row" style="margin-inline-start:auto"><button class="set-btn" data-lang="ar">العربية</button><button class="set-btn" data-lang="en">English</button><button class="set-btn" data-lang="fr">Français</button></div></div></header>
+<main class="section" style="max-width:760px;text-align:center"><div class="about-icon" style="margin:auto">A.</div><h1 style="margin-top:14px" data-i18n="dName">أحمد - مصمم ومطور</h1><p style="color:var(--muted)" data-i18n="dDesc">هذا نموذج تجريبي لعرض أسلوب التصميم، وليس مشروع عميل حقيقي.</p>
+<div class="about-points" style="justify-content:center"><span data-i18n="dP1">✓ HTML / CSS / JS</span><span data-i18n="dP2">✓ تصميم متجاوب</span><span data-i18n="dP3">✓ سرعة وأداء</span></div>
+<div class="services-grid" style="margin-top:22px;text-align:start"><article class="service-card"><h3 data-i18n="dW1">أعمالي</h3><p data-i18n="dW1d">معرض أعمال مختارة.</p></article><article class="service-card"><h3 data-i18n="dW2">مهاراتي</h3><p data-i18n="dW2d">تصميم، تطوير، SEO أساسي.</p></article><article class="service-card"><h3 data-i18n="dW3">تواصل</h3><p data-i18n="dW3d">واتساب وبريد.</p></article></div>
+<p style="margin-top:20px"><a href="https://wa.me/967783530295" class="btn primary" data-i18n="dOrder">اطلب مثله عبر واتساب ←</a> <a href="index.html" class="btn secondary" data-i18n="dBack">← العودة</a></p>
+</main>
+<script>
+const d={ar:{dName:"أحمد - مصمم ومطور",dDesc:"هذا نموذج تجريبي لعرض أسلوب التصميم، وليس مشروع عميل حقيقي.",dP1:"✓ HTML / CSS / JS",dP2:"✓ تصميم متجاوب",dP3:"✓ سرعة وأداء",dW1:"أعمالي",dW1d:"معرض أعمال مختارة.",dW2:"مهاراتي",dW2d:"تصميم، تطوير، SEO أساسي.",dW3:"تواصل",dW3d:"واتساب وبريد.",dOrder:"اطلب مثله عبر واتساب ←",dBack:"← العودة"},
+en:{dName:"Ahmed - Designer & Developer",dDesc:"This is a demo to show the design style, not a real client project.",dP1:"✓ HTML / CSS / JS",dP2:"✓ Responsive Design",dP3:"✓ Speed & Performance",dW1:"My Works",dW1d:"Selected works gallery.",dW2:"My Skills",dW2d:"Design, development, basic SEO.",dW3:"Contact",dW3d:"WhatsApp and email.",dOrder:"Order Like This via WhatsApp →",dBack:"← Back"},
+fr:{dName:"Ahmed - Designer & Développeur",dDesc:"Ceci est une démo pour montrer le style de design, pas un vrai projet client.",dP1:"✓ HTML / CSS / JS",dP2:"✓ Design Responsive",dP3:"✓ Vitesse & Performance",dW1:"Mes Travaux",dW1d:"Galerie de travaux sélectionnés.",dW2:"Mes Compétences",dW2d:"Design, développement, SEO de base.",dW3:"Contact",dW3d:"WhatsApp et email.",dOrder:"Commander Comme Ça via WhatsApp →",dBack:"← Retour"}};
+function apply(l){const t=d[l]||d.ar;document.querySelectorAll('[data-i18n]').forEach(e=>{if(t[e.dataset.i18n])e.textContent=t[e.dataset.i18n]});document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));try{localStorage.setItem('awab_lang',l)}catch(e){}}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>apply(b.dataset.lang)));
+apply(localStorage.getItem('awab_lang')||'ar');
+</script>
+<script>
+try{
+  var t = localStorage.getItem('awab_theme') || 'dark';
+  var c = localStorage.getItem('awab_color') || 'green';
+  var s = localStorage.getItem('awab_size') || 'medium';
+  document.body.setAttribute('data-theme', t);
+  document.body.setAttribute('data-color', c);
+  document.body.setAttribute('data-size', s);
+  document.documentElement.setAttribute('data-theme', t);
+  document.documentElement.setAttribute('data-color', c);
+  document.documentElement.setAttribute('data-size', s);
+}catch(e){}
+</script>
+</body></html>
